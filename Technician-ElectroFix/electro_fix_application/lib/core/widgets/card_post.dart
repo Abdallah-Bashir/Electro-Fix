@@ -1,22 +1,12 @@
 import 'package:electro_fix_application/core/theme/colors.dart';
 import 'package:electro_fix_application/core/widgets/request_button.dart';
 import 'package:electro_fix_application/core/widgets/save_button.dart';
+import 'package:electro_fix_application/features/home/data_layer/model/repair_post.dart';
 import 'package:flutter/material.dart';
 
 class CardPost extends StatelessWidget {
-  final String userName;
-  final String deviceType;
-  final String deviceDescription;
-  final String location;
-  final String address;
-  const CardPost({
-    super.key,
-    required this.userName,
-    required this.deviceType,
-    required this.deviceDescription,
-    required this.location,
-    required this.address,
-  });
+  final RepairPost repairPost;
+  const CardPost({super.key, required this.repairPost});
 
   @override
   Widget build(BuildContext context) {
@@ -37,22 +27,22 @@ class CardPost extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      userName,
-                      style: const TextStyle(
+                    const Text(
+                      "username",
+                      style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 15,
                       ),
                     ),
                     Text(
-                      location,
+                      repairPost.location,
                       style: TextStyle(
                           //fontWeight: FontWeight.bold,
                           fontSize: 15,
                           color: Colors.grey[400]),
                     ),
                     Text(
-                      address,
+                      repairPost.address,
                       style: TextStyle(
                           //fontWeight: FontWeight.bold,
                           fontSize: 15,
@@ -64,11 +54,11 @@ class CardPost extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              deviceType,
+              repairPost.deviceType,
               style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
             ),
             Text(
-              deviceDescription,
+              repairPost.description,
               style: const TextStyle(fontSize: 14),
             ),
             const SizedBox(height: 8),
