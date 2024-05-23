@@ -13,7 +13,11 @@ class ElectroFixApp extends StatelessWidget {
           scaffoldBackgroundColor: Colors.white,
           useMaterial3: true),
       debugShowCheckedModeBanner: false,
-      home: const NavigationBarMenu(),
+      //home: const NavigationBarMenu(),
+      initialRoute: "/",
+      routes: {
+        "/": (context) => const NavigationBarMenu(),
+      },
     );
   }
 }
