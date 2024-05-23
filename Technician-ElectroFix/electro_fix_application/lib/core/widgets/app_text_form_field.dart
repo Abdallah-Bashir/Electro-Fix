@@ -13,24 +13,28 @@ class AppTextFormField extends StatelessWidget {
   final Widget? prefixIcon;
   final TextEditingController controller;
   final String? Function(String)? validator;
+  final void Function(String)? onChanged;
 
-  const AppTextFormField(
-      {super.key,
-      this.contentPadding,
-      this.focusedBorder,
-      this.enabledBorder,
-      this.inputTextStyle,
-      this.hintStyle,
-      required this.hintText,
-      this.isobscureText,
-      this.suffixIcon,
-      this.prefixIcon,
-      required this.controller,
-      this.validator});
+  const AppTextFormField({
+    super.key,
+    this.contentPadding,
+    this.focusedBorder,
+    this.enabledBorder,
+    this.inputTextStyle,
+    this.hintStyle,
+    required this.hintText,
+    this.isobscureText,
+    this.suffixIcon,
+    this.prefixIcon,
+    required this.controller,
+    this.validator,
+    this.onChanged,
+  });
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      onChanged: onChanged,
       style: inputTextStyle ??
           const TextStyle(
               fontSize: 14, fontWeight: FontWeight.w500, color: Colors.black),
@@ -43,8 +47,8 @@ class AppTextFormField extends StatelessWidget {
         focusedBorder: focusedBorder ??
             OutlineInputBorder(
                 borderRadius: BorderRadius.circular(16.0),
-                borderSide:
-                     const BorderSide(width: 1.3, color: ColorManager.logoColor)),
+                borderSide: const BorderSide(
+                    width: 1.3, color: ColorManager.logoColor)),
         enabledBorder: enabledBorder ??
             OutlineInputBorder(
                 borderRadius: BorderRadius.circular(16.0),
