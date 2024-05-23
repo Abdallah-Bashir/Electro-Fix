@@ -1,4 +1,4 @@
-import 'package:electro_fix_application/core/widgets/about_page.dart';
+import 'package:electro_fix_application/features/about/about_page.dart';
 import 'package:electro_fix_application/core/widgets/card_info.dart';
 import 'package:electro_fix_application/core/widgets/card_review.dart';
 import 'package:flutter/material.dart';
@@ -98,7 +98,7 @@ class _ProfilePageState extends State<ProfilePage>
             ),
             const Center(child: Text("Rating: 3.5")),
             TabBar(
-              overlayColor: MaterialStatePropertyAll(Colors.grey[300]),
+              overlayColor: WidgetStatePropertyAll(Colors.grey[300]),
               indicatorColor: Colors.black,
               controller: tabController,
               splashBorderRadius: BorderRadius.circular(40),

@@ -1,4 +1,3 @@
-import 'package:electro_fix_application/core/widgets/card_post.dart';
 import 'package:flutter/material.dart';
 
 class SavedPage extends StatefulWidget {
@@ -28,30 +27,7 @@ class _SavedPageState extends State<SavedPage> {
               shrinkWrap: true,
               physics: const ClampingScrollPhysics(),
               children: const [
-                CardPost(
-                  userName: "Abdallah",
-                  deviceType: "Air conditioner",
-                  deviceDescription:
-                      "These examples are programmatically compiled from various online sources to illustrate current usage of word description, Any opinions expressed in the examples don't represent those of merriem webster or its editors. Send us feedback about these examples",
-                  location: "Cairo",
-                  address: "6 barakat from toman bay",
-                ),
-                CardPost(
-                  userName: "Abdallah",
-                  deviceType: "Air conditioner",
-                  deviceDescription:
-                      "These examples are programmatically compiled from various online sources to illustrate current usage of word description, Any opinions expressed in the examples don't represent those of merriem webster or its editors. Send us feedback about these examples",
-                  location: "Cairo",
-                  address: "6 barakat from toman bay",
-                ),
-                CardPost(
-                  userName: "Abdallah",
-                  deviceType: "Air conditioner",
-                  deviceDescription:
-                      "These examples are programmatically compiled from various online sources to illustrate current usage of word description, Any opinions expressed in the examples don't represent those of merriem webster or its editors. Send us feedback about these examples",
-                  location: "Cairo",
-                  address: "6 barakat from toman bay",
-                ),
+                
               ],
             ),
           ),
