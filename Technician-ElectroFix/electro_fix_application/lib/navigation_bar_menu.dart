@@ -1,9 +1,13 @@
 import 'package:electro_fix_application/core/theme/colors.dart';
+import 'package:electro_fix_application/features/home/business_logic_layer/cubit/repair_post_home_page_cubit.dart';
+import 'package:electro_fix_application/features/home/data_layer/repository/repository.dart';
+import 'package:electro_fix_application/features/home/data_layer/web_services/web_services.dart';
 import 'package:electro_fix_application/features/request/presentation_layer/screens/request_page.dart';
 import 'package:electro_fix_application/features/home/presenatation_layer/screens/home_page.dart';
 import 'package:electro_fix_application/features/profile/presentation_layer/screens/profile_page.dart';
 import 'package:electro_fix_application/features/saved/presentation_layer/screens/saved_page.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class NavigationBarMenu extends StatefulWidget {
   const NavigationBarMenu({super.key});
@@ -21,11 +25,14 @@ class _NavigationBarMenuState extends State<NavigationBarMenu> {
     });
   }
 
-  static const List<Widget> myScreens = [
-    HomePage(),
-    RequestPage(),
-    SavedPage(),
-    ProfilePage()
+  static List<Widget> myScreens = [
+    BlocProvider(
+      create: (context) => RepairPostHomePageCubit(Repository(WebServices())),
+      child: const HomePage(),
+    ),
+    const RequestPage(),
+    const SavedPage(),
+    const ProfilePage()
   ];
 
   @override
