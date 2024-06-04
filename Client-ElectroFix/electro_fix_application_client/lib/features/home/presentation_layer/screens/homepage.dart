@@ -86,6 +86,7 @@ class _HomePageState extends State<HomePage>
       itemCount: tvTechnicians!.length,
       itemBuilder: (context, index) {
         return TechnicianCard(
+          userID: widget.userID,
           technician: tvTechnicians![index],
         );
       },
@@ -98,6 +99,7 @@ class _HomePageState extends State<HomePage>
       itemCount: refrigeratorTechnicians!.length,
       itemBuilder: (context, index) {
         return TechnicianCard(
+          userID: widget.userID,
           technician: refrigeratorTechnicians![index],
         );
       },
@@ -110,6 +112,7 @@ class _HomePageState extends State<HomePage>
       itemCount: washingMachineTechnicians!.length,
       itemBuilder: (context, index) {
         return TechnicianCard(
+          userID: widget.userID,
           technician: washingMachineTechnicians![index],
         );
       },
@@ -122,6 +125,7 @@ class _HomePageState extends State<HomePage>
       itemCount: airConditionerTechnicians!.length,
       itemBuilder: (context, index) {
         return TechnicianCard(
+          userID: widget.userID,
           technician: airConditionerTechnicians![index],
         );
       },
@@ -134,6 +138,7 @@ class _HomePageState extends State<HomePage>
       itemCount: otherTechnicians!.length,
       itemBuilder: (context, index) {
         return TechnicianCard(
+          userID: widget.userID,
           technician: otherTechnicians![index],
         );
       },
@@ -267,10 +272,12 @@ class _HomePageState extends State<HomePage>
               ),
             ),
           ),
-           Positioned(
+          Positioned(
             left: 310,
             top: 735,
-            child: PostButton(userID: widget.userID,),
+            child: PostButton(
+              userID: widget.userID,
+            ),
           )
         ],
       ),
