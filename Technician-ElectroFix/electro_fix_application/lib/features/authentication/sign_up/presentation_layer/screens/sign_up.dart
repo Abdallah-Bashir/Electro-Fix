@@ -36,6 +36,12 @@ class _SignUpState extends State<SignUp> {
         'phoneNumber': phoneNumberController.text,
       });
 
+      String technicianID = docRef.id;
+
+      await docRef.update({
+        'id': technicianID,
+      });
+
       Navigator.push(
         context,
         MaterialPageRoute(

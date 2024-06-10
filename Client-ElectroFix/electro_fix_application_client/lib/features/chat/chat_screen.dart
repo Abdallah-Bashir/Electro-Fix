@@ -43,8 +43,9 @@ class _ChatState extends State<Chat> {
 
       await messages.add({
         "addtime": FieldValue.serverTimestamp(),
-        "contnent": _messageController.text,
-        "senderID": widget.userID
+        "content": _messageController.text,
+        "senderID": widget.userID,
+        "receiverID": widget.technicianID
       });
     }
   }

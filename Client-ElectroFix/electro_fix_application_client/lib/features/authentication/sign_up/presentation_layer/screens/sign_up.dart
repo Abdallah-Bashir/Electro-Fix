@@ -40,6 +40,12 @@ class _SignUpState extends State<SignUp> {
         'password': passwordController.text,
       });
 
+      String userID = docRef.id;
+
+      await docRef.update({
+        'id': userID,
+      });
+
       Navigator.push(
         context,
         MaterialPageRoute(

@@ -173,7 +173,9 @@ class _LoginPageState extends State<LoginPage> {
             ),
           );
         }
-      } else {
+      }
+      // if user id is null
+      else {
         QuerySnapshot querySnapshot =
             await FirebaseFirestore.instance.collection("Users").get();
 
